@@ -105,7 +105,7 @@ it makes a significant difference, whether we use $(-m)^2$ or $(M-m)^2$. The poi
 $$u(x_i,y_j) = \underset{M\rightarrow \infty}{\text{lim}} \underset{k=0}{\overset{\lfloor N/2 \rfloor +1}{\sum}} \underset{m=-\lceil M/2 \rceil}{\overset{\lceil M/2 \rceil}{\sum}} \hat{u}_{km}\text{e}^{\text{i}(kx_i +my_j)}$$
 gives the analytic solution and thus we have to interpret the frequencies $m>\lfloor M/2\rfloor +1$ as negative frequencies in order to obtain correct results.
 
-## Implementation using FFTW (Fastest Fourier Transform in the West) 1/2
+## Implementation using FFTW (Fastest Fourier Transform in the West) 1/3
 
 ::: {.column width="100%" .custom-box}
 ### Code snippet 1 - data and plan the fft 
@@ -113,11 +113,19 @@ gives the analytic solution and thus we have to interpret the frequencies $m>\lf
 ```
 :::
 
-## Implementation using FFTW (Fastest Fourier Transform in the West) 2/2
+## Implementation using FFTW (Fastest Fourier Transform in the West) 2/3
 
 ::: {.column width="100%" .custom-box}
 ### Code snippet 2 - transformations and apply operator in frequency domain 
 ```{.cpp include="./code/fftw_project/src/poisson2d.cpp" start-line=40 end-line=64 code-line-numbers="|4-5|9-10,14-15,21"}
+```
+:::
+
+## Implementation using FFTW (Fastest Fourier Transform in the West) 3/3
+
+::: {.column width="100%" .custom-box}
+### Code snippet 3 - clean up
+```{.cpp include="./code/fftw_project/src/poisson2d.cpp" start-line=85 end-line=90}
 ```
 :::
 
