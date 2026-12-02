@@ -283,7 +283,7 @@ Peter Kandolf
 <span id="cb2-12"><a aria-label="12"></a></span>
 <span id="cb2-13"><a aria-label="13"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb2-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="08e0334e" class="cell" data-execution_count="1">
+<div id="dd302ad9" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>Max of 7 and 3 is: 7
 Max of 3.5 and 7.5 is :7.5
@@ -320,7 +320,7 @@ Max of 'e' and 'g' is: g</code></pre>
 <span id="cb4-12"><a aria-label="12"></a></span>
 <span id="cb4-13"><a aria-label="13"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb4-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="062d6491" class="cell" data-execution_count="2">
+<div id="a7d9343b" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <pre><code>Max of 7 and 3 is: 7
 Max of 3.5 and 7.5 is :7.5
@@ -345,26 +345,43 @@ Max of 'e' and 'g' is: g</code></pre>
 <span id="cb6-6"><a aria-label="6"></a>    T3 z<span class="op">;</span></span>
 <span id="cb6-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
+<section id="templates---c---classes-and-split-header-file" class="slide level2">
+<h2>Templates - C++ - classes and split header file</h2>
+<p>If we split into a header and a source file the template functionality is written as:</p>
+<div class="column custom-box" style="width:100%;">
+<h3 id="header">Header</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource hpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span> <span class="kw">class</span> Test</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="op">{</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb7-4"><a aria-label="4"></a>    T x<span class="op">;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="dt">void</span> test<span class="op">();</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column custom-box" style="width:100%;">
+<h3 id="code">Code</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span> <span class="dt">void</span> Test<span class="op">&lt;</span>T<span class="op">&gt;::</span>test<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="co">// your code</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></section>
 <section id="templates---c---variable-template-since-c14" class="slide level2">
 <h2>Templates - C++ - variable template since C++14</h2>
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-template_variable.cpp">Code file <a href="./code/template_variable.cpp"><code>template_variable.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o main.out template_variable.cpp</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;iomanip&gt;</span></span>
-<span id="cb7-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb7-4"><a aria-label="4"></a></span>
-<span id="cb7-5"><a aria-label="5"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="kw">constexpr</span> T pi <span class="op">=</span> T<span class="op">(</span><span class="fl">3.141592653589793238462643383279502884197169399</span><span class="op">);</span></span>
-<span id="cb7-7"><a aria-label="7"></a></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="co">// Using pi with different types</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="bu">std::</span>setprecision<span class="op">(</span><span class="dv">64</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"Pi as float: </span><span class="sc">\t\t</span><span class="st">"</span></span>
-<span id="cb7-11"><a aria-label="11"></a>            <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
-<span id="cb7-12"><a aria-label="12"></a>            <span class="op">&lt;&lt;</span> <span class="st">"Pi as double: </span><span class="sc">\t\t</span><span class="st">"</span> <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
-<span id="cb7-13"><a aria-label="13"></a>            <span class="op">&lt;&lt;</span> <span class="st">"Pi as long double: </span><span class="sc">\t</span><span class="st">"</span> <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">double</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb7-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="51c9bb5b" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o main.out template_variable.cpp</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;iomanip&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="kw">constexpr</span> T pi <span class="op">=</span> T<span class="op">(</span><span class="fl">3.141592653589793238462643383279502884197169399</span><span class="op">);</span></span>
+<span id="cb9-7"><a aria-label="7"></a></span>
+<span id="cb9-8"><a aria-label="8"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="co">// Using pi with different types</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="bu">std::</span>setprecision<span class="op">(</span><span class="dv">64</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="st">"Pi as float: </span><span class="sc">\t\t</span><span class="st">"</span></span>
+<span id="cb9-11"><a aria-label="11"></a>            <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">float</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
+<span id="cb9-12"><a aria-label="12"></a>            <span class="op">&lt;&lt;</span> <span class="st">"Pi as double: </span><span class="sc">\t\t</span><span class="st">"</span> <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
+<span id="cb9-13"><a aria-label="13"></a>            <span class="op">&lt;&lt;</span> <span class="st">"Pi as long double: </span><span class="sc">\t</span><span class="st">"</span> <span class="op">&lt;&lt;</span> pi<span class="op">&lt;</span><span class="dt">long</span> <span class="dt">double</span><span class="op">&gt;</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb9-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d2524e78" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>Pi as float:        3.1415927410125732421875
 Pi as double:       3.141592653589793115997963468544185161590576171875
@@ -377,11 +394,11 @@ Pi as long double:  3.141592653589793115997963468544185161590576171875</code></p
 <p>There are a couple of additional things for templates that are good to know</p>
 <ul>
 <li><p>We can specify default templates</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T1<span class="op">,</span> <span class="kw">typename</span> T2<span class="op">=</span><span class="dt">double</span><span class="op">,</span> <span class="kw">typename</span> T3<span class="op">=</span>string<span class="op">&gt;</span> <span class="kw">class</span> Test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T1<span class="op">,</span> <span class="kw">typename</span> T2<span class="op">=</span><span class="dt">double</span><span class="op">,</span> <span class="kw">typename</span> T3<span class="op">=</span>string<span class="op">&gt;</span> <span class="kw">class</span> Test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>We can mix template and <em>normal</em> arguments in a signature</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">class</span> T<span class="op">,</span> <span class="dt">int</span> max<span class="op">&gt;</span> <span class="dt">int</span> arrMin<span class="op">(</span>T arr<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">class</span> T<span class="op">,</span> <span class="dt">int</span> max<span class="op">&gt;</span> <span class="dt">int</span> arrMin<span class="op">(</span>T arr<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>What happens if we try to compile the following fragment?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Max of 7 and 3.0 is: "</span> <span class="op">&lt;&lt;</span> myMax<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a aria-label="1"></a><span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Max of 7 and 3.0 is: "</span> <span class="op">&lt;&lt;</span> myMax<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">)</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ul>
 </section>
 <section id="exercise" class="slide level2">
@@ -399,26 +416,26 @@ Pi as long double:  3.141592653589793115997963468544185161590576171875</code></p
 <p>It is possible to do metaprogramming with templates and therefore use templates to compute something during compile time. It heavily depends on recursion</p>
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-template_meta.cpp">Code file <a href="./code/template_meta.cpp"><code>template_meta.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb12-2"><a aria-label="2"></a></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="co">// Template metaprogramming for calculationg factorial at compile-time</span></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="dt">int</span> N<span class="op">&gt;</span> <span class="kw">struct</span> Factorial <span class="op">{</span></span>
-<span id="cb12-5"><a aria-label="5"></a>  <span class="at">static</span> <span class="at">const</span> <span class="dt">int</span> value <span class="op">=</span> N <span class="op">*</span> Factorial<span class="op">&lt;</span>N <span class="op">-</span> <span class="dv">1</span><span class="op">&gt;::</span>value<span class="op">;</span></span>
-<span id="cb12-6"><a aria-label="6"></a><span class="op">};</span></span>
-<span id="cb12-7"><a aria-label="7"></a></span>
-<span id="cb12-8"><a aria-label="8"></a><span class="co">// Specialization for the base class (Factorial&lt;0&gt;)</span></span>
-<span id="cb12-9"><a aria-label="9"></a><span class="kw">template</span> <span class="op">&lt;&gt;</span> <span class="kw">struct</span> Factorial<span class="op">&lt;</span><span class="dv">0</span><span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb12-10"><a aria-label="10"></a>  <span class="at">static</span> <span class="at">const</span> <span class="dt">int</span> value <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb12-11"><a aria-label="11"></a><span class="op">};</span></span>
-<span id="cb12-12"><a aria-label="12"></a></span>
-<span id="cb12-13"><a aria-label="13"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb12-14"><a aria-label="14"></a></span>
-<span id="cb12-15"><a aria-label="15"></a>  <span class="co">// Factorial computation happens at compile-time</span></span>
-<span id="cb12-16"><a aria-label="16"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Factorial of 5 is: "</span> <span class="op">&lt;&lt;</span> Factorial<span class="op">&lt;</span><span class="dv">5</span><span class="op">&gt;::</span>value <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb12-17"><a aria-label="17"></a></span>
-<span id="cb12-18"><a aria-label="18"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb12-19"><a aria-label="19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="167f4441" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb14-2"><a aria-label="2"></a></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="co">// Template metaprogramming for calculationg factorial at compile-time</span></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="dt">int</span> N<span class="op">&gt;</span> <span class="kw">struct</span> Factorial <span class="op">{</span></span>
+<span id="cb14-5"><a aria-label="5"></a>  <span class="at">static</span> <span class="at">const</span> <span class="dt">int</span> value <span class="op">=</span> N <span class="op">*</span> Factorial<span class="op">&lt;</span>N <span class="op">-</span> <span class="dv">1</span><span class="op">&gt;::</span>value<span class="op">;</span></span>
+<span id="cb14-6"><a aria-label="6"></a><span class="op">};</span></span>
+<span id="cb14-7"><a aria-label="7"></a></span>
+<span id="cb14-8"><a aria-label="8"></a><span class="co">// Specialization for the base class (Factorial&lt;0&gt;)</span></span>
+<span id="cb14-9"><a aria-label="9"></a><span class="kw">template</span> <span class="op">&lt;&gt;</span> <span class="kw">struct</span> Factorial<span class="op">&lt;</span><span class="dv">0</span><span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb14-10"><a aria-label="10"></a>  <span class="at">static</span> <span class="at">const</span> <span class="dt">int</span> value <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb14-11"><a aria-label="11"></a><span class="op">};</span></span>
+<span id="cb14-12"><a aria-label="12"></a></span>
+<span id="cb14-13"><a aria-label="13"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-14"><a aria-label="14"></a></span>
+<span id="cb14-15"><a aria-label="15"></a>  <span class="co">// Factorial computation happens at compile-time</span></span>
+<span id="cb14-16"><a aria-label="16"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Factorial of 5 is: "</span> <span class="op">&lt;&lt;</span> Factorial<span class="op">&lt;</span><span class="dv">5</span><span class="op">&gt;::</span>value <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb14-17"><a aria-label="17"></a></span>
+<span id="cb14-18"><a aria-label="18"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb14-19"><a aria-label="19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="9f9bafa8" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-stdout">
 <pre><code>Factorial of 5 is: 120</code></pre>
 </div>

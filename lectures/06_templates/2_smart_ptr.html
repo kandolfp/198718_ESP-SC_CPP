@@ -282,8 +282,8 @@ Peter Kandolf
 <li><code>std::auto_ptr</code> (replaced by <code>std::unique_ptr</code>)</li>
 </ul>
 </section>
-<section id="smart-pointers---motivational-example-2" class="slide level2">
-<h2>Smart pointers - Motivational example 2</h2>
+<section id="smart-pointers---unique-pointer-12" class="slide level2">
+<h2>Smart pointers - unique pointer 1/2</h2>
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-main_smart_ptr_motivation2.cpp">Code file <a href="./code/main_smart_ptr_motivation2.cpp"><code>main_smart_ptr_motivation2.cpp</code></a></h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
@@ -301,27 +301,6 @@ Peter Kandolf
 <span id="cb2-13"><a aria-label="13"></a>  my_func<span class="op">();</span></span>
 <span id="cb2-14"><a aria-label="14"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb2-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><p>The <code>unique_ptr&lt;&gt;</code> template holds a pointer to an object and deletes this object when the <code>unique_ptr&lt;&gt;</code> object is deleted - which happens when it falls out of scope. <strong>So, in the example above, in all possible situations.</strong></p>
-</section>
-<section id="smart-pointers---unique-pointer-12" class="slide level2">
-<h2>Smart pointers - unique pointer 1/2</h2>
-<div class="column custom-box" style="width:100%;">
-<h3 id="code-file-main_smart_ptr_motivation3.cpp">Code file <a href="./code/main_smart_ptr_motivation3.cpp"><code>main_smart_ptr_motivation3.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
-<span id="cb3-2"><a aria-label="2"></a></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="dt">void</span> my_func<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> valuePtr<span class="op">(</span><span class="kw">new</span> <span class="dt">int</span><span class="op">(</span><span class="dv">15</span><span class="op">));</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="dt">int</span> x <span class="op">=</span> <span class="dv">45</span><span class="op">;</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="co">// ...</span></span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="cf">if</span> <span class="op">(</span>x <span class="op">==</span> <span class="dv">45</span><span class="op">)</span></span>
-<span id="cb3-8"><a aria-label="8"></a>    <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="co">// ...</span></span>
-<span id="cb3-10"><a aria-label="10"></a><span class="op">}</span></span>
-<span id="cb3-11"><a aria-label="11"></a></span>
-<span id="cb3-12"><a aria-label="12"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb3-13"><a aria-label="13"></a>  my_func<span class="op">();</span></span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><p>The <code>unique_ptr&lt;&gt;</code> template holds a pointer to an object and deletes this object when the <code>unique_ptr&lt;&gt;</code> object is deleted. <strong>So, in the example above, in all possible situations.</strong></p>
 </section>
 <section id="smart-pointers---unique-pointer-22" class="slide level2">
@@ -377,23 +356,23 @@ Peter Kandolf
 </div><div class="column" style="width:66%;">
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-main_smart_ptr_matrix_unique.cpp">Code file <a href="./code/main_smart_ptr_matrix_unique.cpp"><code>main_smart_ptr_matrix_unique.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-code-line-numbers="|13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o matrix.out main_smart_ptr_matrix_unique.cpp matrix3.cpp</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">"matrix3.hpp"</span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
-<span id="cb4-5"><a aria-label="5"></a></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A-&gt;getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb4-9"><a aria-label="9"></a></span>
-<span id="cb4-10"><a aria-label="10"></a>  <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
-<span id="cb4-11"><a aria-label="11"></a></span>
-<span id="cb4-12"><a aria-label="12"></a>  <span class="co">// Copy the address of A into B</span></span>
-<span id="cb4-13"><a aria-label="13"></a>  B <span class="op">=</span> move<span class="op">(</span>A<span class="op">);</span></span>
-<span id="cb4-14"><a aria-label="14"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"B-&gt;getRows() = "</span> <span class="op">&lt;&lt;</span> B<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb4-15"><a aria-label="15"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="03c3ddf4" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-line-numbers="|13"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o matrix.out main_smart_ptr_matrix_unique.cpp matrix3.cpp</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">"matrix3.hpp"</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
+<span id="cb3-5"><a aria-label="5"></a></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A-&gt;getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb3-9"><a aria-label="9"></a></span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
+<span id="cb3-11"><a aria-label="11"></a></span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="co">// Copy the address of A into B</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  B <span class="op">=</span> move<span class="op">(</span>A<span class="op">);</span></span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"B-&gt;getRows() = "</span> <span class="op">&lt;&lt;</span> B<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="1b8c17bf" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>A-&gt;getRows() = 2
 B-&gt;getRows() = 2</code></pre>
@@ -453,23 +432,23 @@ B-&gt;getRows() = 2</code></pre>
 </div><div class="column" style="width:66%;">
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-main_smart_ptr_matrix_shared.cpp">Code file <a href="./code/main_smart_ptr_matrix_shared.cpp"><code>main_smart_ptr_matrix_shared.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-code-line-numbers="|14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o matrix.out main_smart_ptr_matrix_shared.cpp matrix3.cpp</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">"matrix3.hpp"</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb6-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
-<span id="cb6-5"><a aria-label="5"></a></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb6-7"><a aria-label="7"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
-<span id="cb6-8"><a aria-label="8"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
-<span id="cb6-9"><a aria-label="9"></a></span>
-<span id="cb6-10"><a aria-label="10"></a>  <span class="co">// Copy the address of A into B</span></span>
-<span id="cb6-11"><a aria-label="11"></a>  B <span class="op">=</span> A<span class="op">;</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
-<span id="cb6-13"><a aria-label="13"></a>            <span class="op">&lt;&lt;</span> <span class="st">"B.getRows() = "</span> <span class="op">&lt;&lt;</span> B<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
-<span id="cb6-14"><a aria-label="14"></a>            <span class="op">&lt;&lt;</span> <span class="st">"A.use_count() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">.</span>use_count<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb6-15"><a aria-label="15"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="f3ff8d4c" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-code-line-numbers="|14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a aria-label="1"></a><span class="co">// g++ -std=c++17 -o matrix.out main_smart_ptr_matrix_shared.cpp matrix3.cpp</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">"matrix3.hpp"</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-7"><a aria-label="7"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
+<span id="cb5-8"><a aria-label="8"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
+<span id="cb5-9"><a aria-label="9"></a></span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="co">// Copy the address of A into B</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  B <span class="op">=</span> A<span class="op">;</span></span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
+<span id="cb5-13"><a aria-label="13"></a>            <span class="op">&lt;&lt;</span> <span class="st">"B.getRows() = "</span> <span class="op">&lt;&lt;</span> B<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl</span>
+<span id="cb5-14"><a aria-label="14"></a>            <span class="op">&lt;&lt;</span> <span class="st">"A.use_count() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">.</span>use_count<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b83e0c71" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-stdout">
 <pre><code>A.getRows() = 2
 B.getRows() = 2
@@ -530,22 +509,22 @@ A.use_count() = 2</code></pre>
 </div><div class="column scrollable" style="width:66%;">
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-main_smart_ptr_matrix_weak.cpp">Code file <a href="./code/main_smart_ptr_matrix_weak.cpp"><code>main_smart_ptr_matrix_weak.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-startfrom="6" data-code-line-numbers="|8,10-11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 5;"><span id="cb8-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-7"><a aria-label="7"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  <span class="bu">std::</span>weak_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
-<span id="cb8-9"><a aria-label="9"></a></span>
-<span id="cb8-10"><a aria-label="10"></a>  B <span class="op">=</span> A<span class="op">;</span></span>
-<span id="cb8-11"><a aria-label="11"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb8-12"><a aria-label="12"></a>  <span class="co">// Convert weak_ptr to shared_ptr before accessing the object</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  <span class="cf">if</span> <span class="op">(</span><span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> tmp <span class="op">=</span> B<span class="op">.</span>lock<span class="op">())</span></span>
-<span id="cb8-14"><a aria-label="14"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"B.getRows() = "</span> <span class="op">&lt;&lt;</span> tmp<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb8-15"><a aria-label="15"></a>  <span class="cf">else</span></span>
-<span id="cb8-16"><a aria-label="16"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"The object no longer exists."</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb8-17"><a aria-label="17"></a></span>
-<span id="cb8-18"><a aria-label="18"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.use_count() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">.</span>use_count<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
-<span id="cb8-19"><a aria-label="19"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-20"><a aria-label="20"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="682e7975" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-startfrom="6" data-code-line-numbers="|8,10-11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 5;"><span id="cb7-6"><a aria-label="6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> A<span class="op">(</span><span class="kw">new</span> Matrix<span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">));</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="bu">std::</span>weak_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> B<span class="op">;</span></span>
+<span id="cb7-9"><a aria-label="9"></a></span>
+<span id="cb7-10"><a aria-label="10"></a>  B <span class="op">=</span> A<span class="op">;</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.getRows() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="co">// Convert weak_ptr to shared_ptr before accessing the object</span></span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="cf">if</span> <span class="op">(</span><span class="bu">std::</span>shared_ptr<span class="op">&lt;</span>Matrix<span class="op">&gt;</span> tmp <span class="op">=</span> B<span class="op">.</span>lock<span class="op">())</span></span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"B.getRows() = "</span> <span class="op">&lt;&lt;</span> tmp<span class="op">-&gt;</span>getRows<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb7-15"><a aria-label="15"></a>  <span class="cf">else</span></span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"The object no longer exists."</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb7-17"><a aria-label="17"></a></span>
+<span id="cb7-18"><a aria-label="18"></a>  <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"A.use_count() = "</span> <span class="op">&lt;&lt;</span> A<span class="op">.</span>use_count<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-20"><a aria-label="20"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5b9765b8" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-stdout">
 <pre><code>A.getRows() = 2
 B.getRows() = 2
@@ -558,39 +537,39 @@ A.use_count() = 1</code></pre>
 <h2>Smart pointers - extended example - What to use?</h2>
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-weak_pointer.cpp">Code file <a href="./code/weak_pointer.cpp"><code>weak_pointer.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-startfrom="1"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
-<span id="cb10-3"><a aria-label="3"></a></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="kw">class</span> Child<span class="op">;</span></span>
-<span id="cb10-5"><a aria-label="5"></a></span>
-<span id="cb10-6"><a aria-label="6"></a><span class="kw">class</span> Parent <span class="op">{</span></span>
-<span id="cb10-7"><a aria-label="7"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb10-8"><a aria-label="8"></a>  <span class="bu">std::</span>XXXX_ptr<span class="op">&lt;</span>Child<span class="op">&gt;</span> child<span class="op">;</span> <span class="co">// Shared or weak pointer of the child?</span></span>
-<span id="cb10-9"><a aria-label="9"></a>  <span class="op">~</span>Parent<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Parent destroyed"</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span> <span class="op">}</span></span>
-<span id="cb10-10"><a aria-label="10"></a><span class="op">};</span></span>
-<span id="cb10-11"><a aria-label="11"></a></span>
-<span id="cb10-12"><a aria-label="12"></a><span class="kw">class</span> Child <span class="op">{</span></span>
-<span id="cb10-13"><a aria-label="13"></a><span class="kw">public</span><span class="op">:</span></span>
-<span id="cb10-14"><a aria-label="14"></a>  <span class="bu">std::</span>XXXX_ptr<span class="op">&lt;</span>Parent<span class="op">&gt;</span> parent<span class="op">;</span> <span class="co">// Shared or weak reference to the parent?</span></span>
-<span id="cb10-15"><a aria-label="15"></a>  <span class="op">~</span>Child<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Child destroyed"</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span> <span class="op">}</span></span>
-<span id="cb10-16"><a aria-label="16"></a><span class="op">};</span></span>
-<span id="cb10-17"><a aria-label="17"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-startfrom="1"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="kw">class</span> Child<span class="op">;</span></span>
+<span id="cb9-5"><a aria-label="5"></a></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="kw">class</span> Parent <span class="op">{</span></span>
+<span id="cb9-7"><a aria-label="7"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  <span class="bu">std::</span>XXXX_ptr<span class="op">&lt;</span>Child<span class="op">&gt;</span> child<span class="op">;</span> <span class="co">// Shared or weak pointer of the child?</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="op">~</span>Parent<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Parent destroyed"</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="op">};</span></span>
+<span id="cb9-11"><a aria-label="11"></a></span>
+<span id="cb9-12"><a aria-label="12"></a><span class="kw">class</span> Child <span class="op">{</span></span>
+<span id="cb9-13"><a aria-label="13"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  <span class="bu">std::</span>XXXX_ptr<span class="op">&lt;</span>Parent<span class="op">&gt;</span> parent<span class="op">;</span> <span class="co">// Shared or weak reference to the parent?</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  <span class="op">~</span>Child<span class="op">()</span> <span class="op">{</span> <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"Child destroyed"</span> <span class="op">&lt;&lt;</span> <span class="bu">std::</span>endl<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb9-16"><a aria-label="16"></a><span class="op">};</span></span>
+<span id="cb9-17"><a aria-label="17"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><p>What class of smart pointers should I use for this definition to make it work? Is it the only possible solutions?</p>
 </section>
 <section id="smart-pointers---extended-example" class="slide level2">
 <h2>Smart pointers - extended example</h2>
 <div class="column custom-box" style="width:100%;">
 <h3 id="code-file-weak_pointer.cpp-1">Code file <a href="./code/weak_pointer.cpp"><code>weak_pointer.cpp</code></a></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb11-18"><a aria-label="18"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb11-19"><a aria-label="19"></a>  <span class="kw">auto</span> parent <span class="op">=</span> <span class="bu">std::</span>make_shared<span class="op">&lt;</span>Parent<span class="op">&gt;();</span></span>
-<span id="cb11-20"><a aria-label="20"></a>  <span class="kw">auto</span> child <span class="op">=</span> <span class="bu">std::</span>make_shared<span class="op">&lt;</span>Child<span class="op">&gt;();</span></span>
-<span id="cb11-21"><a aria-label="21"></a></span>
-<span id="cb11-22"><a aria-label="22"></a>  parent<span class="op">-&gt;</span>child <span class="op">=</span> child<span class="op">;</span>  <span class="co">// Parent owns the child</span></span>
-<span id="cb11-23"><a aria-label="23"></a>  child<span class="op">-&gt;</span>parent <span class="op">=</span> parent<span class="op">;</span> <span class="co">// Child observes the parent</span></span>
-<span id="cb11-24"><a aria-label="24"></a></span>
-<span id="cb11-25"><a aria-label="25"></a>  <span class="co">// Both objects will be destroyed when the shared_ptrs go out of scope</span></span>
-<span id="cb11-26"><a aria-label="26"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb11-27"><a aria-label="27"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-startfrom="18"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp" style="counter-reset: source-line 17;"><span id="cb10-18"><a aria-label="18"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-19"><a aria-label="19"></a>  <span class="kw">auto</span> parent <span class="op">=</span> <span class="bu">std::</span>make_shared<span class="op">&lt;</span>Parent<span class="op">&gt;();</span></span>
+<span id="cb10-20"><a aria-label="20"></a>  <span class="kw">auto</span> child <span class="op">=</span> <span class="bu">std::</span>make_shared<span class="op">&lt;</span>Child<span class="op">&gt;();</span></span>
+<span id="cb10-21"><a aria-label="21"></a></span>
+<span id="cb10-22"><a aria-label="22"></a>  parent<span class="op">-&gt;</span>child <span class="op">=</span> child<span class="op">;</span>  <span class="co">// Parent owns the child</span></span>
+<span id="cb10-23"><a aria-label="23"></a>  child<span class="op">-&gt;</span>parent <span class="op">=</span> parent<span class="op">;</span> <span class="co">// Child observes the parent</span></span>
+<span id="cb10-24"><a aria-label="24"></a></span>
+<span id="cb10-25"><a aria-label="25"></a>  <span class="co">// Both objects will be destroyed when the shared_ptrs go out of scope</span></span>
+<span id="cb10-26"><a aria-label="26"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-27"><a aria-label="27"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></section>
 <section id="smart-pointers---overview" class="slide level2">
 <h2>Smart pointers - overview</h2>
