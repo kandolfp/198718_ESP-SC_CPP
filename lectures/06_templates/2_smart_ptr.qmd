@@ -57,8 +57,7 @@ There are several different types of smart pointers defined in `<memory>`.
 - `std::auto_ptr` (replaced by `std::unique_ptr`)
 
 
-## Smart pointers - Motivational example 2
-
+## Smart pointers - unique pointer 1/2
 
 ::: {.column width="100%" .custom-box}
 ### Code file [`main_smart_ptr_motivation2.cpp`](./code/main_smart_ptr_motivation2.cpp)
@@ -67,22 +66,6 @@ There are several different types of smart pointers defined in `<memory>`.
 ```{python}
 #| echo: false
 %run ../../scripts/compile_and_run_cpp.py ./code/main_smart_ptr_motivation2.cpp
-```
-:::
-
-The `unique_ptr<>` template holds a pointer to an object and deletes this object when the `unique_ptr<>` object is deleted - which happens when it falls out of scope. 
-**So, in the example above, in all possible situations.**
-
-
-## Smart pointers - unique pointer 1/2
-
-::: {.column width="100%" .custom-box}
-### Code file [`main_smart_ptr_motivation3.cpp`](./code/main_smart_ptr_motivation3.cpp)
-```{.cpp include="./code/main_smart_ptr_motivation3.cpp"}
-```
-```{python}
-#| echo: false
-%run ../../scripts/compile_and_run_cpp.py ./code/main_smart_ptr_motivation3.cpp
 ```
 :::
 
