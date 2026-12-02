@@ -94,6 +94,30 @@ template <typename T1, typename T2, typename T3> class Test
 }
 ```
 
+## Templates - C++ - classes and split header file
+
+If we split into a header and a source file the template functionality is written as:
+
+::: {.column width="100%" .custom-box}
+### Header
+```{.hpp}
+template <typename T> class Test
+{
+  public:
+    T x;
+    void test();
+}
+```
+:::
+::: {.column width="100%" .custom-box}
+### Code
+```{.cpp}
+template <typename T> void Test<T>::test() {
+  // your code
+}
+```
+:::
+
 ## Templates - C++ - variable template since C++14
 
 ::: {.column width="100%" .custom-box}
