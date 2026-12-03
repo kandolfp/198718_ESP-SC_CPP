@@ -1,0 +1,253 @@
+---
+title: 2. Configuration files 
+format:
+  revealjs:
+    footer: '<a href="../../index.html">← Back to overview</a>'
+    output-dir: ../../
+code-block-height: 720px
+filters:
+  - include-code-files
+  - ansi-newlines
+---
+
+# Configuration files
+
+::: {.callout-tip icon=false} 
+## :dart: Learning goals of this lecture
+- What is it, why is it important
+- How to use it
+:::
+
+## config files - setup
+
+Config files are a way to read in parameters, set options, etc.
+
+
+::: {.column width="100%" .custom-box}
+The easiest way to think of a configuration file would be
+
+- one setting per line
+- name on the left, value on the right; separated by `=`
+:::
+
+::: {.column width="100%" .custom-box}
+
+But this breaks down, when configuration gets a bit more complicated
+
+- What if the value is more than one line?
+- How to indicate, that a value should be parsed as a number instead of a string?
+:::
+
+
+There is multiple different standards for configuration files that emerged over time, such as, e.g., XML, JSON, YAML, or TOML.
+
+
+## Why TOML? 1/4
+
+- XML
+    - from the 90's
+    - very verbose
+    - hard to read and write for humans
+    - still a lot of missing features (e.g., no specification of the type of a value)
+    - the spec file is huge $\rightarrow$ processing XML is very complicated
+    - extra features invite abuse and overcomplicating things
+
+## Why TOML? 2/4
+
+- JSON
+    - mid 2000's
+    - offers real types
+    - easy for programs to process
+    - significantly less verbose
+    - format intended for computers to read and write $\rightarrow$ hard to write by hand and hard to read by humans (a lot of nested $\{\}$ brackets)
+    - no support for comments
+
+## Why TOML? 3/4
+
+- YAML
+    - also from the 2000's but became popular a bit after JSON
+    - more human-readable
+        - `key: value` syntax
+        - readable indentations
+    - hard to write due to indentations and possible collision with reserved words or special markers
+    - supports comments
+
+## Why TOML? 4/4
+
+- T(om Preston-Werner, former CEO of GitHub)O(bviouse)M(iminmal)L(anguage)
+    - 2010's
+    - designed for configuring software
+    - easy to read and write by humans (insensitive to whitespace; no requirement of delimiters)
+    - spec is short and understandable by humans
+    - fairly easy for computers to parse
+    - supports comments, integers, and floats
+    - `key= value` syntax (similar to YAML)
+
+
+## TOML file - basics 
+    
+```toml
+# Comments start with hash
+
+foo = "strings are in quotes and are always UTF8 with escape codes: \n \u00E9"
+
+bar = """multi-line strings
+use three quotes"""
+
+baz = 'literal\strings\use\single\quotes'
+
+bat = '''multiline\literals\use
+three\quotes'''
+
+int_val = 5 # integers are just numbers
+float_val = 5.0 # floats have a decimal point with numbers on both sides
+
+date = 2023-05-05T08:32:00Z # dates are ISO 8601 (Z is for ZULU, i.e. UTC)
+
+bool_val = true # true or false (no capital first letter!)
+```
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML file - long strings
+
+If the first line of a multiline string is a line return, it will be trimmed. This allows to make big blocks of texts that start on the line after the name of the value:
+
+
+```toml
+preamble = """
+This is a nice and readable block text
+for whenever it is necessary to have
+this happen, while not worrying about
+the many spaces or weird formatting
+that would be happening on the upper line"""
+```
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML file - lists
+
+Lists (arrays) are signified with brackets and delimited with commas. Only primitives are allowed in this form, though you may have nested lists. The format is forgiving, ignoring whitespace and newlines.
+
+```toml
+foo = ["bar", "baz"
+       "bat"
+]
+
+nums = [ 1, 2, ]
+
+nested = [[ "a", "b"], [1, 2]]
+``` 
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+
+## TOML file - dicts
+
+Dictionaries are called tables in TOML and look like
+
+```toml
+# some config
+[table_name]
+foo = 1
+bar = 2
+```
+
+`foo` and `bar` are keys in the table called `table_name`. Since there is no delimiter, tables have to be at the end of the config file. All keys under a table declaration are associated with that table, until a new table is declared or the end of the file. Declaring two tables therefore works like this:
+
+```toml
+[table1]
+foo = 1
+bar = 2
+
+[table2]
+foo = 1
+baz = 2
+```
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML file - nested tables
+Nested tables are created by using the name of the parent table name and separate the inner name of the table via a `.`
+
+```toml
+[table1]
+    foo = "bar"
+
+[table1.nested_table]
+    baz = "bat"
+```
+
+Since the table goes until the next table definition, `baz="bat"` is a value in `table1.nested_table`. 
+For readability, one can use indentations, but this is optional
+
+```toml
+[table1]
+    foo = "bar"
+
+    [table1.nested_table]
+        baz = "bat"
+``` 
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML file - nested & arrays of tables 1/2
+
+One does not have to declare parent tables, if they are empty
+
+```toml
+[foo.bar.baz]
+bat = "hi"
+```
+
+Arrays of tables are declared using double brackets
+
+```toml
+[[comments]]
+author = "Jonas"
+text = "Great Article!"
+
+[[comments]]
+author = "Martina"
+text = "Great Job!"
+``` 
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML files - nested & arrays of tables 2/2
+
+All tables have explicitly defined parentage. The order of definition is of no consequence:
+
+```toml
+[[comments]]
+author = "Martina"
+text = "Great Job!"
+
+[foo.bar.baz]
+bat = "hi"
+
+[foo.bar]
+howdy = "neighbor"
+
+[[comments]]
+author = "Jonas"
+text = "Great Article!"
+```
+
+For readability, this is not recommend.
+
+>See <https://npf.io/2014/08/intro-to-toml/>
+
+## TOML for C++
+
+You can use the header-only TOML++ library to parse TOML files: <https://marzer.github.io/tomlplusplus/>
+
+- Drop [toml.hpp](https://raw.githubusercontent.com/marzer/tomlplusplus/master/toml.hpp) wherever you like in your source tree
+- `#include` it in your code 
+
+## :trophy: Advanced Exercise
+
+::: {.column width="100%" .custom-box}
+### Write your own program
+
+Write your own TOML file for the inputs of your ODE solver.
+:::
