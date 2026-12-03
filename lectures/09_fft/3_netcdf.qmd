@@ -1,0 +1,118 @@
+---
+title: 3. Network Common Data Form 
+format:
+  revealjs:
+    footer: '<a href="../../index.html">← Back to overview</a>'
+    output-dir: ../../
+code-block-height: 720px
+filters:
+  - include-code-files
+  - ansi-newlines
+---
+
+# Network Common Data Form 
+
+::: {.callout-tip icon=false} 
+## :dart: Learning goals of this lecture
+- What is it, why is it important
+- How to use it
+:::
+
+## NetCDF (Network Common Data Form)
+
+- self describing data format
+    - has all metadata and data included
+- machine independent
+- originally developed in atmospheric science
+    - standard was useful, e.g., to develop climate models
+- physical parameters that can be stored on a grid
+- usually: simulate scientific code with C++, write netcdf-files for results, analyse results with other tools (python, GUIs, ...)
+
+
+With [Paraview](https://www.paraview.org/), you can visualize `.nc` files easily. It can even interpret time-series: `filename1.nc, filename2.nc, filename3.nc, ...` 
+
+##  NetCDF: main components
+- Dimensions
+    - Shape of data (time series; multidimensional file; ...)
+- Variables
+    - Coordinate variables: define values for each of the dimensions
+    - Data variables: essentially (multidim-) arrays of values (integers, floats, strings)
+    - Missing data via fill-variables $\rightarrow$ state in metadata (fill value = $1e9$)
+- Attributes
+    - Variable attributes: title of dataset, summary, keywords, min/max values, ...
+
+
+## NetCDF File structure
+
+```YAML
+dimensions:
+    time = 2;
+    building = 3;
+    room = 2;
+variables:
+    double temperature_in_rooms(time, x, y);
+            temperature_in_rooms:_FillValue=-300;
+            temperature_in_rooms:units = "Celsius";
+    string building(building);
+    float room (room);
+    int time(time);
+            time:units = "Days after Christmas break";
+data:
+    temperature_in_rooms = 
+      21.6, 19.3, 20.8, 24.1, 22.1, 23.1,
+      17.8, _, 16.9, 20.1, 18.9, 19.5;
+    building = 'CCB', 'Engineering', 'Architecture'
+    room = 1,2;
+    time = 0,1;
+```
+
+## NetCDF: quick terminal tools to check the files
+
+Get the meta data from your NetCDF file:
+
+```bash
+$ ncinfo file.nc
+``` 
+
+Get the full data from your NetCDF file:
+
+```bash
+$ ncdump file.nc
+```
+
+Useful to check, whether you set up the files the way you intended to.
+
+
+To use the NetCDF library in your code, you need to install it, and then link it via
+
+```bash
+$ g++ netcdf.cpp -lnetcdf -lnetcdf_c++4
+```
+
+## NetCDF write example in C++
+
+
+::: {.column width="100%" .custom-box}
+### Code file [`netcdf.cpp`](./code/netcdf.cpp)
+```{.cpp include="./code/netcdf.cpp"}
+```
+```{python}
+#| echo: false
+%run ../../scripts/compile_and_run_cpp.py ./code/netcdf.cpp -lnetcdf -lnetcdf_c++4
+```
+:::
+
+## :trophy: Advanced Exercise
+
+::: {.column width="100%" .custom-box}
+### Write your own program
+
+Write the results of your ODE solver into a NetCDF file and visualize it with ParaView.
+:::
+
+::: {.callout-tip}
+When opening a NetCDF File with Paraview, use the option _open with NetCDF Reader_, not with _NetCDF CAM reader_.
+:::
+
+In a distributed memory context (i.e.~MPI) you can use `pnetcdf` to write NetCDF files from multiple processes.
+
