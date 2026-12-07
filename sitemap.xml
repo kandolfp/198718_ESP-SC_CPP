@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/lectures/09_fft/3_netcdf.html</loc>
+    <lastmod>2026-12-07T09:54:59.000Z</lastmod>
+  </url>
+  <url>
     <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/lectures/09_fft/1_fft.html</loc>
     <lastmod>2026-11-27T12:27:09.000Z</lastmod>
   </url>
@@ -42,7 +46,7 @@
   </url>
   <url>
     <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/index.html</loc>
-    <lastmod>2026-11-27T12:22:21.000Z</lastmod>
+    <lastmod>2026-12-03T11:50:50.000Z</lastmod>
   </url>
   <url>
     <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/lectures/01_introduction/1_helloworld.html</loc>
@@ -79,5 +83,9 @@
   <url>
     <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/lectures/08_sparse/1_sparse.html</loc>
     <lastmod>2026-11-08T13:14:58.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kandolfp.github.io/198718_ESP-SC_CPP/lectures/09_fft/2_toml.html</loc>
+    <lastmod>2026-12-03T11:26:38.000Z</lastmod>
   </url>
 </urlset>
