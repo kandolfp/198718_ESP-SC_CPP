@@ -86,7 +86,7 @@ Useful to check, whether you set up the files the way you intended to.
 To use the NetCDF library in your code, you need to install it, and then link it via
 
 ```bash
-$ g++ netcdf.cpp -lnetcdf -lnetcdf_c++4
+$ g++ netcdf.cpp -lnetcdf -lnetcdf_c++4 -std=c++11
 ```
 
 ## NetCDF write example in C++
@@ -98,7 +98,7 @@ $ g++ netcdf.cpp -lnetcdf -lnetcdf_c++4
 ```
 ```{python}
 #| echo: false
-%run ../../scripts/compile_and_run_cpp.py ./code/netcdf.cpp -lnetcdf -lnetcdf_c++4
+%run ../../scripts/compile_and_run_cpp.py ./code/netcdf.cpp -lnetcdf -lnetcdf_c++4 -std=c++11
 ```
 :::
 
