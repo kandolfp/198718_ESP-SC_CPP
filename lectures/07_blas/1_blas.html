@@ -535,7 +535,7 @@ a_{12} &amp; a_{22} &amp; a_{23} &amp; a_{24} &amp; a_{25}\\
 a_{13} &amp; a_{23} &amp; a_{33} &amp; a_{34} &amp; a_{35}\\
 a_{14} &amp; a_{24} &amp; a_{34} &amp; a_{44} &amp; a_{45} \\
 a_{15} &amp; a_{25} &amp; a_{35} &amp; a_{45} &amp; a_{55}
-\end{bmatrix}\]</span> is stored as <span class="math display">\[[a_{11}\quad a_{12} \quad a_{13} \quad a_{14} \quad a_{15}\quad a_{12} \quad ... \quad a_{45}\quad a_{55}].\]</span> This reduces the amount of memory required by one-half as compared to <code>sy</code>.</p>
+\end{bmatrix}\]</span> is stored as <span class="math display">\[[a_{11}\quad a_{12} \quad a_{13} \quad a_{14} \quad a_{15}\quad a_{22} \quad ... \quad a_{45}\quad a_{55}].\]</span> This reduces the amount of memory required by one-half as compared to <code>sy</code>.</p>
 </section>
 <section id="blas-level-2-matrix-vector-operations-66" class="slide level2">
 <h2>BLAS level 2: matrix-vector operations 6/6</h2>
@@ -652,7 +652,7 @@ a_{15} &amp; a_{25} &amp; a_{35} &amp; a_{45} &amp; a_{55}
 <h2>BLAS level 1: vector-vector operations - build 1/3</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {bash} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a>$ cmake -S . -B build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tall-output">
-<div id="ca819aa3" class="cell" data-execution_count="1">
+<div id="4955c343" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>-- The C compiler identification is GNU 15.2.0
 -- The CXX compiler identification is GNU 15.2.0
@@ -700,8 +700,8 @@ a_{15} &amp; a_{25} &amp; a_{35} &amp; a_{45} &amp; a_{55}
 -- --&gt; Will use second_INT_ETIME.f and dsecnd_INT_ETIME.f as timing function.
 -- Build html documentation: OFF
 -- Build man documentation: OFF
--- Configuring done (8.0s)
--- Generating done (0.8s)
+-- Configuring done (12.6s)
+-- Generating done (1.0s)
 -- Build files have been written to: /home/runner/work/198718_ESP-SC_CPP/198718_ESP-SC_CPP/lectures/07_blas/code/build</code></pre>
 </div>
 </div>
@@ -711,7 +711,7 @@ a_{15} &amp; a_{25} &amp; a_{35} &amp; a_{45} &amp; a_{55}
 <h2>BLAS level 1: vector-vector operations - build 2/3</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource {bash} number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a>cmake --build build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tall-output">
-<div id="ba7ef0fe" class="cell" data-execution_count="2">
+<div id="e7c0ceb9" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>[  0%] <span class="ansi-green-fg">Building Fortran object _deps/lapack-build/CBLAS/src/CMakeFiles/cblas_64_fobj.dir/cblas_64_fobj/cdotcsub.f.o</span>
@@ -5279,10 +5279,10 @@ a_{15} &amp; a_{25} &amp; a_{35} &amp; a_{45} &amp; a_{55}
 <section id="blas-level-1-vector-vector-operations---build-33" class="slide level2">
 <h2>BLAS level 1: vector-vector operations - build 3/3</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {bash} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>build/main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="bff68e00" class="cell" data-execution_count="3">
+<div id="85d3b755" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
-<pre><code>MY:     3.33333e+07 0.105975 s
-BLAS:   3.33333e+07 0.0567089 s</code></pre>
+<pre><code>MY:     3.33333e+07 0.0825624 s
+BLAS:   3.33333e+07 0.0824715 s</code></pre>
 </div>
 </div>
 <p>This the the not optimized BLAS implementation!</p>
