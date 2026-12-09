@@ -335,7 +335,7 @@ a_{12} & a_{22} & a_{23} & a_{24} & a_{25}\\
 a_{13} & a_{23} & a_{33} & a_{34} & a_{35}\\
 a_{14} & a_{24} & a_{34} & a_{44} & a_{45} \\
 a_{15} & a_{25} & a_{35} & a_{45} & a_{55}
-\end{bmatrix}$$ is stored as $$[a_{11}\quad a_{12} \quad a_{13} \quad a_{14} \quad a_{15}\quad a_{12} \quad ... \quad a_{45}\quad a_{55}].$$ This reduces the amount of memory required by one-half as compared to `sy`.
+\end{bmatrix}$$ is stored as $$[a_{11}\quad a_{12} \quad a_{13} \quad a_{14} \quad a_{15}\quad a_{22} \quad ... \quad a_{45}\quad a_{55}].$$ This reduces the amount of memory required by one-half as compared to `sy`.
 
 ## BLAS level 2: matrix-vector operations 6/6
 
